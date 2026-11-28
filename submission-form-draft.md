@@ -32,7 +32,8 @@ https://snow-call-b64ln.sprites.app
 <!-- Live since 2026-11-29 01:31 JST; URL auth set to public, verified from outside. -->
 
 ## Link to your post on X, Bluesky, LinkedIn, or Reddit
-TBD — URL of the X post tagging @flydotio (see `x-post-draft.md`).
+https://x.com/semjin_muse/status/2126718830554796182
+<!-- Posted 2026-11-29 01:55 JST from @semjin_muse via the muse-auto Playwright MCP route, with the exact text the user approved. -->
 
 ## Is there anything else you'd like the judges to know? (optional)
 Snow Call is the agent version of an idea I first built for a local AI challenge in Japan: in Sapporo, the hard part of a winter morning is not getting the forecast — it is deciding what to do with it. Snow Call is five small Python modules with zero third-party dependencies (standard library only), fetches live data from Open-Meteo, and caches each day's brief on the Sprite's persistent disk, so once it has woken up, it answers instantly. One quirk: the agent lives in the cloud but is homesick for Sapporo's snow, so on days with barely any snowfall it signs off with a short haiku instead of advice.
