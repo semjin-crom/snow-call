@@ -33,8 +33,8 @@ These constants come from real winter mornings in Sapporo, tuned over several wi
 
 ## Connectors
 
-- **OpenRouter (Sprites Managed connector)** — polishes the brief's headline and, on low-snow days, writes the haiku (see below). The integration reads its endpoint and key from environment variables (`OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`, `OPENROUTER_MODEL`); the exact gateway settings for the Managed connector are confirmed at deploy time. If no key is configured or the call fails, Snow Call falls back to built-in template text — the brief always works.
-- **GitHub** — hosts this repository (the submission's code link).
+- **GitHub (Sprites connector, OAuth)** — the one connector Snow Call actually uses. Through the Sprites gateway (`api.sprites.dev/v1/gateway/github/<connection-id>`), the agent publishes its own source code to this repository and archives every day's brief under `briefs/`. The gateway authenticates on the Sprite's behalf, so no GitHub token ever enters the Sprite. If the gateway is unreachable, archiving is skipped silently — the brief itself always works.
+- **OpenRouter** — not connected. `llm.py` is an optional seam that would polish the brief's headline and haiku via an OpenAI-compatible endpoint (`OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`, `OPENROUTER_MODEL`). As deployed, no key is configured, so the brief uses its built-in template text, including the haiku.
 
 Weather data comes from the Open-Meteo public API, fetched directly by the agent; it needs no key and no connector.
 
@@ -75,11 +75,14 @@ curl localhost:8080/health  # -> ok
 
 ```
 app.py               entry point: HTTP server + --generate CLI
+publish_code.py      one-shot: publish this source to GitHub via the connector
 snowcall/
   weather.py         Open-Meteo fetch (yesterday + today, Asia/Tokyo)
   logic.py           pure judgment logic (no I/O, unit-testable)
   llm.py             optional OpenRouter text generation, graceful fallback
+  github.py          GitHub publishing through the Sprites connector gateway
   render.py          self-contained HTML rendering (inline CSS)
+briefs/              the agent's own archive of its daily briefs (in the repo)
 sample/              a real generated brief (Sapporo, 2026-11-28)
 ```
 
@@ -87,8 +90,8 @@ sample/              a real generated brief (Sapporo, 2026-11-28)
 
 1. Create a Sprite and copy this repository onto its persistent disk.
 2. Run the server as the Sprite's service/command: `python3 app.py` (it binds `0.0.0.0:$PORT`).
-3. Enable the OpenRouter Managed connector for the Sprite's organization, and set `OPENROUTER_API_KEY` / `OPENROUTER_BASE_URL` / `OPENROUTER_MODEL` to the gateway values the connector provides. (Exact gateway settings are confirmed against the live dashboard; without them, the agent simply uses its template text.)
-4. Open the Sprite's URL — the first request of the day generates the brief; later requests serve the cached page from `data/`.
+3. Connect GitHub in the Sprites dashboard (OAuth) and allow this Sprite to use the connection. The agent finds the gateway via `SNOWCALL_GITHUB_GATEWAY` / `SNOWCALL_GITHUB_REPO` if set, and otherwise uses the connection created for this project. Run `python3 publish_code.py` once inside the Sprite to publish the source.
+4. Open the Sprite's URL — the first request of the day generates the brief; later requests serve the cached page from `data/`. Each generated brief is also archived to `briefs/` in this repository through the connector.
 
 Operational notes:
 

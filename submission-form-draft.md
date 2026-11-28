@@ -21,11 +21,11 @@ Snow Call
 Snow Call is a personal agent that lives on a Fly.io Sprite. When it wakes up, it checks the weather and snowfall in Sapporo, Japan — and instead of showing raw forecast data, it makes three decisions for you: what time to leave home, which shoes to wear, and whether you need to shovel snow. The answers are served as a one-page morning brief.
 
 ## Which Sprites connector (or connectors) did you use?
-OpenRouter (Managed connector) — used to polish the wording of the brief and to write a haiku on low-snow days. (GitHub only hosts the source code; it is not a Sprites connector.)
-<!-- DRAFT: adjust to whatever is actually connected at deploy time. The OpenRouter Managed connector is the planned one; if deploy ends up using a different route, rewrite this answer to match reality. -->
+GitHub (Sprites connector, OAuth). Snow Call talks to GitHub through the Sprites gateway: it published its own source code to the repository below and archives every day's brief there (see the briefs/ folder). No GitHub token ever enters the Sprite — the gateway authenticates on its behalf.
+<!-- FINAL (2026-11-29): the dashboard offered OpenRouter as bring-your-own-key only, with no Managed option, so GitHub became the connector of record, per the user's decision. The llm.py OpenRouter seam is unconfigured and unused in the deployed agent. -->
 
 ## Link to your code
-TBD — GitHub repository URL (created at deploy time).
+https://github.com/semjin-crom/snow-call
 
 ## Link to your demo
 https://snow-call-b64ln.sprites.app
